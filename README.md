@@ -1,6 +1,6 @@
 # Portfólio — Marcelo José Gomes Parreira
 
-Site pessoal com visual claro e efeito vidro. Mostra os projetos com uma prévia animada ao passar o mouse e uma ficha completa ao clicar.
+Site pessoal com visual claro e efeito vidro. Cada card mostra o projeto **rodando de verdade, em miniatura** (o próprio site carregado dentro do card). Ao clicar, abre a ficha completa com o sistema funcionando ali mesmo.
 
 **Ao vivo:** https://jmarcelogomesparreira-ship-it.github.io/
 
@@ -31,6 +31,13 @@ img: "prints/sigma.jpg", video: "videos/sigma.mp4"
 - Grave de 5 a 10 segundos com a simulação rodando (velocidade 60× fica ótimo).
 - Para ficar leve, comprima em https://www.freeconvert.com/video-compressor (alvo: menos de 3 MB por vídeo).
 
+## Prévia ao vivo nos cards
+- Todo projeto com `url` (e sem senha) aparece ao vivo no card. O site só carrega quando o card entra na tela e é descarregado quando sai, para a página não ficar pesada.
+- Enquanto carrega, aparece o print (`img`) ou a cena animada.
+- O campo opcional `prev` troca o endereço usado na miniatura. Exemplo: `?notour` na Lupa dos Juros e no Raio-X do Crédito Rural, para o tour guiado não abrir dentro do card.
+- `novo: true` mostra a etiqueta NOVO; `real: true` muda o aviso da ficha para "dados oficiais e públicos".
+- Projetos com senha (Atlas SAP) ou sem link (Centro de Operações Agrícolas) continuam com a cena animada.
+
 ## Editando textos
 Tudo fica no começo do `<script>`:
 - `PERFIL`: nome, cargo, e-mail, WhatsApp, LinkedIn, GitHub
@@ -39,5 +46,7 @@ Tudo fica no começo do `<script>`:
 
 Um projeto com `url: ""` mostra o botão **"Pedir demonstração"**, que abre o WhatsApp. Serve para os projetos que você só manda para quem quiser.
 
-## Confira os links
-Os endereços dos projetos foram montados a partir dos nomes dos repositórios. Abra cada um para conferir, principalmente o **Torque** (`torque-manutencao`) e o **Pátio 34** (`patio34-veiculos`).
+## Projetos (15)
+SIGMA Industrial · Bitola · Bússola · Câmbio Doce · Raio-X do Crédito Rural · Raio-X do Clima · Raio-X da Cana · Torque · Nexus CD · Horizonte Log · Lupa dos Juros · Centro de Operações Agrícolas · Pátio 34 · Razão · Atlas SAP
+
+Todos os links foram conferidos com os repositórios em dez/2026.
