@@ -16,7 +16,8 @@ Site pessoal com visual claro e efeito vidro. Cada card mostra o projeto **rodan
 | Arquivo | O que faz |
 |---|---|
 | `foto.jpg` | Opcional: a foto já vai embutida no `index.html`. Para trocar, suba `foto.jpg` e mude `foto: FOTO` para `foto: "foto.jpg"`. |
-| `curriculo.pdf` | Arquivo do botão "Baixar currículo". |
+| `curriculo.pdf` | Arquivo do botão "Baixar currículo". Enquanto não existir, o botão fica escondido sozinho. |
+| `og.jpg` | Imagem (1200×630) da prévia do link no WhatsApp, LinkedIn etc. |
 | `prints/sigma.jpg` etc. | Print real do projeto, no lugar da cena animada. |
 | `videos/sigma.mp4` etc. | Vídeo curto (5–10 s, sem som) que toca ao passar o mouse. |
 
