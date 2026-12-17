@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Marcelo Gomes Parreira">
 <meta property="og:url" content="https://jmarcelogomesparreira-ship-it.github.io/">
 <meta property="og:title" content="Marcelo Gomes Parreira · Portfólio de dados e BI">
-<meta property="og:description" content="18 sistemas rodando de verdade: painéis da indústria, logística, agrícola e dados públicos do Banco Central, IBGE e ANP.">
-<meta property="og:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=2">
-<meta property="og:image:secure_url" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=2">
+<meta property="og:description" content="20 sistemas rodando de verdade: painéis da indústria, logística, agrícola e dados públicos do Banco Central, IBGE, ANP, INSS e SUS.">
+<meta property="og:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
+<meta property="og:image:secure_url" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfólio de Marcelo Gomes Parreira com prévias do Raio-X Sucroenergético e da Bola de Cristal">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=2">
+<meta name="twitter:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -481,7 +481,18 @@ const PROJETOS = [
          "Manutenção (curva ABC, MTBF/MTTR), pessoas e turnos A/B/C, segurança e NR-13"],
     destaques:["Cada indicador mostra a origem do dado: Online, Laboratório ou Calculado","Revisado a partir do feedback de um coordenador industrial","Arquivo único, abre em qualquer navegador"],
     tech:["HTML/CSS/JS","Three.js","SVG","Simulação ao vivo"], url: BASE+"sigma-industrial/", img:"", video:"" },
-  { id:"bola", nome:"Bola de Cristal", icone:"◉", cor:"#0d9488", area:"Dados públicos", cena:"bola", novo:true, real:true,
+  { id:"mortalidade", nome:"Raio-X da Mortalidade", icone:"✚", cor:"#be123c", area:"Dados públicos", cena:"mortal", novo:true, real:true,
+    sub:"Do que se morre em cada cidade do Brasil, desde 1996",
+    resumo:"Quase 30 anos de declarações de óbito do SUS: as principais causas de morte de cada um dos 5.570 municípios, comparadas com o estado e o Brasil.",
+    problema:"O SIM do DATASUS registra cerca de 1,3 milhão de óbitos por ano, em arquivos .dbc por estado e milhares de códigos da CID-10. Quem quer saber do que se morre na própria cidade não tem por onde começar.",
+    faz:["Minha cidade: raio-X completo comparado com o estado e o Brasil, com resumo em texto",
+         "Ranking das 5.570 cidades por causa (infarto, câncer, trânsito, homicídio…) com taxa ajustada por idade",
+         "Comparar até 4 cidades lado a lado, com sugestão das vizinhas",
+         "Do que se morre em cada fase da vida e onde os homens morrem mais",
+         "Aba de suicídio e saúde mental seguindo as orientações da OMS"],
+    destaques:["27 robôs em paralelo, um por estado, baixam o SIM direto do DATASUS","Taxa padronizada pela população do Censo 2022, para uma cidade de idosos não parecer “pior”","Tour guiado, ajuda e visual de app"],
+    tech:["Python / pandas","SIM / DATASUS","IBGE SIDRA","Plotly"], url: BASE+"raiox-da-mortalidade/", img: BASE+"raiox-da-mortalidade/docs/og.jpg", video:"", semTour:"rxm-tour" },
+  { id:"bola", nome:"Bola de Cristal", icone:"◉", cor:"#0d9488", area:"Dados públicos", cena:"bola", real:true,
     sub:"O mercado acertou? 25 anos de previsões do Focus",
     resumo:"Junta 25 anos da pesquisa Focus do Banco Central e compara com o que aconteceu: inflação, Selic, PIB e dólar. Tem jogo para tentar prever melhor que o mercado.",
     problema:"Toda empresa planeja o ano usando as previsões do mercado. Mas quase ninguém sabe o quanto essas previsões costumam errar, e o erro vira prejuízo no orçamento.",
@@ -492,7 +503,19 @@ const PROJETOS = [
          "Jogo “Você × o Mercado” e simulador do erro em reais no orçamento"],
     destaques:["Tudo por APIs públicas do Banco Central (Focus, PTAX e SGS)","Robô atualiza os dados toda semana","Tour guiado, ajuda com glossário, modo TV e tema escuro"],
     tech:["Python","API do Banco Central","GitHub Actions","Chart.js"], url: BASE+"bola-de-cristal/", img: BASE+"bola-de-cristal/og.jpg", video:"" },
-  { id:"veracruz", nome:"Vera Cruz", icone:"▴", cor:"#047857", area:"Dados públicos", cena:"relevo", novo:true,
+  { id:"risco", nome:"Mapa de Risco Brasil", icone:"⚠", cor:"#ea580c", area:"Dados públicos", cena:"risco", largo:true, novo:true, real:true,
+    sub:"Acidentes de trabalho por estado, cidade, setor e profissão",
+    resumo:"1,78 milhão de CATs do INSS num mapa 3D: onde mais se acidenta, em que setor, em que parte do corpo e quais NRs olhar primeiro em cada atividade.",
+    destaqueCard:"Feito por um técnico em Segurança do Trabalho: ficha de qualquer cidade ou CNAE, painel BI que imprime em PDF e modo TV para a sala do SESMT.",
+    problema:"Os dados de acidente de trabalho do INSS saem em arquivos mensais enormes, com nomes de profissão cortados e meses incompletos. O técnico de segurança não consegue comparar a própria cidade ou setor com o resto do país.",
+    faz:["A história: a cada quantas horas um trabalhador morre, setores líderes e o boneco do corpo atingido",
+         "Mapa 3D em que os estados “levantam” conforme o risco, com clique até as cidades",
+         "Painel BI por cidade: KPIs × estado e Brasil, Pareto e curva ABC dos setores, NRs prioritárias",
+         "Ficha de qualquer município ou atividade (CNAE): profissões, lesões, agentes causadores e CSV",
+         "Rankings dos setores mais letais e modo TV com telas girando"],
+    destaques:["Jun/2023 a set/2026: 1,78 mi de acidentes e 7.684 óbitos","Transporte rodoviário de carga: 18,8 óbitos a cada mil acidentes, cerca de 4× a média","Limitações explicadas: só carteira assinada, subnotificação e município do empregador"],
+    tech:["Python / pandas","CAT / INSS","Three.js","Chart.js"], url: BASE+"Mapa-de-Risco-Brasil/", img: BASE+"Mapa-de-Risco-Brasil/docs/2_mapa.png", video:"" },
+  { id:"veracruz", nome:"Vera Cruz", icone:"▴", cor:"#047857", area:"Dados públicos", cena:"relevo",
     sub:"O Brasil inteiro em 3D, num motor gráfico próprio",
     resumo:"Relevo de verdade, imagem de satélite, o sol na posição real de agora e voos de câmera narrados pelos lugares mais bonitos do país.",
     problema:"Fora das capitais, os mapas 3D que existem mostram o Brasil como uma foto chapada. Serras, chapadas e vales do interior quase não aparecem.",
@@ -503,7 +526,7 @@ const PROJETOS = [
          "Voar até qualquer um dos 5.570 municípios e tocar no relevo para ver a altitude"],
     destaques:["Renderizador escrito do zero em Three.js","Fontes gratuitas: AWS Terrain, Esri e IBGE","Modo leve para celular simples"],
     tech:["Three.js","WebGL","IBGE","Quadtree"], url: BASE+"Vera-Cruz-o-primeiro-nome-do-Brasil/", img:"", video:"" },
-  { id:"sucro", nome:"Raio-X Sucroenergético", icone:"▲", cor:"#b45309", area:"Dados públicos", cena:"ranking", largo:true, novo:true, real:true,
+  { id:"sucro", nome:"Raio-X Sucroenergético", icone:"▲", cor:"#b45309", area:"Dados públicos", cena:"ranking", largo:true, real:true,
     sub:"O ranking das usinas de açúcar e etanol do Brasil",
     resumo:"Quem é quem no setor: 382 usinas no mapa, capacidade, anidro vendido, exportação, balanços da CVM, dinheiro do BNDES e um simulador da reforma tributária.",
     destaqueCard:"9 telas e 9 fontes oficiais (ANP, Comex Stat, CVM, BNDES, MAPA e Receita) num ranking só, com as usinas a até 120 km de Iturama.",
@@ -736,6 +759,19 @@ const CENAS = {
     <path d="M20 250 C80 226 140 236 190 222 S300 210 400 214" fill="none" stroke="#7cc4f0" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" style="animation:fluxo 1.6s linear infinite"/>
     <g style="offset-path:path('M-20 60 C100 20 220 40 420 20');animation:rota 9s linear infinite"><path d="M-10 0 L10 0 L4 -4 L-6 -4Z M-2 0 L4 6 L8 6 L4 0Z" fill="#2a2f38"/></g>
     ${kpi(18,24,'MUNICÍPIOS','5.570',c)}${kpi(144,24,'VOOS NARRADOS','12','#2563eb')}`,
+
+  mortal:(c)=>`${ceu('#ffe4ea','#fbf6f7')}
+    <g transform="translate(232,64)">${[['Infarto',150],['Câncer',128],['AVC',96],['Trânsito',70],['Suicídio',48]].map(([n,w],i)=>`<g transform="translate(0,${i*30})"><text x="0" y="14" font-size="8" font-weight="800" fill="#7c8496" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">${n}</text><rect x="44" y="4" width="${w*.66}" height="13" rx="5" fill="${i==0?c:'#f2b8c6'}" style="transform-origin:44px 10px;animation:barraSobe ${2.2+i*.35}s ease-in-out infinite"/></g>`).join('')}</g>
+    <g transform="translate(40,96)"><rect width="160" height="110" rx="14" fill="rgba(255,255,255,.88)" stroke="#fff"/>
+      <text x="12" y="18" font-size="8" fill="#7c8496" font-weight="800" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">MINHA CIDADE × BRASIL · 1996–2024</text>
+      <polyline points="14,86 38,80 62,82 86,66 110,70 134,52 148,56" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="300" style="animation:desenha 3s ease infinite alternate"/>
+      <polyline points="14,90 38,88 62,84 86,80 110,76 134,72 148,70" fill="none" stroke="#9aa3b4" stroke-width="2" stroke-dasharray="5 5"/></g>
+    ${kpi(18,24,'MUNICÍPIOS','5.570',c)}${kpi(144,24,'ÓBITOS / ANO','~1,3 mi','#2563eb')}`,
+
+  risco:(c)=>`${ceu('#ffedd5','#fbf8f3')}
+    <g transform="translate(60,200)">${[[0,40],[34,70],[68,110],[102,58],[136,86]].map(([x,h],i)=>`<g transform="translate(${x},0)"><path d="M0 0 L26 -10 L26 ${-10-h} L0 ${-h}Z" fill="${i==2?c:'#fdba74'}" style="transform-origin:13px 0;animation:barraSobe ${2.2+i*.3}s ease-in-out infinite"/><path d="M0 ${-h} L26 ${-10-h} L36 ${-14-h} L10 ${-4-h}Z" fill="#fff" opacity=".7"/></g>`).join('')}</g>
+    <g transform="translate(300,140)" style="animation:sobeDesce 3s ease-in-out infinite"><path d="M0 -44 L44 34 L-44 34Z" fill="#facc15" stroke="#2a2f38" stroke-width="5" stroke-linejoin="round"/><rect x="-4" y="-16" width="8" height="28" rx="3" fill="#2a2f38"/><circle cy="22" r="4.5" fill="#2a2f38"/></g>
+    ${kpi(18,24,'ACIDENTES (CAT)','1,78 mi',c)}${kpi(144,24,'ÓBITOS','7.684','#be123c')}`,
 
   usina:(c)=>`${ceu('#dbe9ff','#f5f7fb')}
     <rect x="-500" y="190" width="1400" height="460" fill="#cfd6e0"/>
