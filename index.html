@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Marcelo Gomes Parreira">
 <meta property="og:url" content="https://jmarcelogomesparreira-ship-it.github.io/">
 <meta property="og:title" content="Marcelo Gomes Parreira · Portfólio de dados e BI">
-<meta property="og:description" content="20 sistemas rodando de verdade: painéis da indústria, logística, agrícola e dados públicos do Banco Central, IBGE, ANP, INSS e SUS.">
-<meta property="og:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
-<meta property="og:image:secure_url" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
+<meta property="og:description" content="21 sistemas rodando de verdade: painéis da indústria, logística, agrícola e dados públicos do Banco Central, IBGE, ANP, INSS e SUS.">
+<meta property="og:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=4">
+<meta property="og:image:secure_url" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portfólio de Marcelo Gomes Parreira com prévias do Raio-X Sucroenergético e da Bola de Cristal">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=3">
+<meta name="twitter:image" content="https://jmarcelogomesparreira-ship-it.github.io/og.jpg?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -492,6 +492,17 @@ const PROJETOS = [
          "Aba de suicídio e saúde mental seguindo as orientações da OMS"],
     destaques:["27 robôs em paralelo, um por estado, baixam o SIM direto do DATASUS","Taxa padronizada pela população do Censo 2022, para uma cidade de idosos não parecer “pior”","Tour guiado, ajuda e visual de app"],
     tech:["Python / pandas","SIM / DATASUS","IBGE SIDRA","Plotly"], url: BASE+"raiox-da-mortalidade/", img: BASE+"raiox-da-mortalidade/docs/og.jpg", video:"", semTour:"rxm-tour" },
+  { id:"prova", nome:"Prova Real", icone:"✓", cor:"#4f46e5", area:"Dados públicos", cena:"prova", novo:true, real:true,
+    sub:"O governo diz. Os dados confirmam?",
+    resumo:"Confere com fontes independentes se a vida do brasileiro está melhorando: salário × cesta básica, renda real, empregos, benefícios, fome e pobreza, de qualquer cidade.",
+    problema:"Cada governo mostra o número que mais o favorece, e quase ninguém tem como conferir. Os dados existem, mas estão espalhados entre IBGE, DIEESE, Banco Central, Banco Mundial, CAGED e CadÚnico.",
+    faz:["Cesta básica × salário mínimo × inflação desde 1995: quantas cestas o salário compra",
+         "Renda real pela mediana (não pela média, que um ricaço distorce), por região, cor e escolaridade",
+         "Busca dos 5.570 municípios: PIB, renda das famílias, empregos formais e benefícios",
+         "Pobreza em várias réguas (Banco Mundial, União Europeia, EUA) e “crie a sua própria linha”",
+         "Calculadoras de inflação e de faixa de renda, com veredito final em 6 frases"],
+    destaques:["Regra do projeto: só vale o que fontes independentes confirmam","Caixas Aprenda, Prova real e Cuidado explicam cada número para qualquer pessoa","Robôs refazem os dados todo mês; tour de boas-vindas e botão de compartilhar"],
+    tech:["Python / pandas","IBGE / DIEESE","Banco Mundial / CAGED","Plotly"], url: BASE+"prova-real/", prev: BASE+"prova-real/?sem-tour", img: BASE+"prova-real/docs/prints/inicio.jpg", video:"" },
   { id:"bola", nome:"Bola de Cristal", icone:"◉", cor:"#0d9488", area:"Dados públicos", cena:"bola", real:true,
     sub:"O mercado acertou? 25 anos de previsões do Focus",
     resumo:"Junta 25 anos da pesquisa Focus do Banco Central e compara com o que aconteceu: inflação, Selic, PIB e dólar. Tem jogo para tentar prever melhor que o mercado.",
@@ -772,6 +783,13 @@ const CENAS = {
     <g transform="translate(60,200)">${[[0,40],[34,70],[68,110],[102,58],[136,86]].map(([x,h],i)=>`<g transform="translate(${x},0)"><path d="M0 0 L26 -10 L26 ${-10-h} L0 ${-h}Z" fill="${i==2?c:'#fdba74'}" style="transform-origin:13px 0;animation:barraSobe ${2.2+i*.3}s ease-in-out infinite"/><path d="M0 ${-h} L26 ${-10-h} L36 ${-14-h} L10 ${-4-h}Z" fill="#fff" opacity=".7"/></g>`).join('')}</g>
     <g transform="translate(300,140)" style="animation:sobeDesce 3s ease-in-out infinite"><path d="M0 -44 L44 34 L-44 34Z" fill="#facc15" stroke="#2a2f38" stroke-width="5" stroke-linejoin="round"/><rect x="-4" y="-16" width="8" height="28" rx="3" fill="#2a2f38"/><circle cy="22" r="4.5" fill="#2a2f38"/></g>
     ${kpi(18,24,'ACIDENTES (CAT)','1,78 mi',c)}${kpi(144,24,'ÓBITOS','7.684','#be123c')}`,
+
+  prova:(c)=>`${ceu('#e8e8ff','#f6f6fd')}
+    <g transform="translate(40,92)"><rect width="168" height="118" rx="14" fill="rgba(255,255,255,.9)" stroke="#fff"/>
+      <text x="12" y="18" font-size="8" fill="#7c8496" font-weight="800" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">CESTAS QUE O SALÁRIO COMPRA</text>
+      ${[[1.02,'1995'],[1.5,'2008'],[2.14,'2018'],[1.78,'2025']].map(([v,a],i)=>`<rect x="${18+i*38}" y="${100-v*30}" width="24" height="${v*30}" rx="4" fill="${i==2?'#16a34a':c}" style="transform-origin:${30+i*38}px 100px;animation:barraSobe ${2.2+i*.3}s ease-in-out infinite"/><text x="${30+i*38}" y="112" text-anchor="middle" font-size="7" fill="#7c8496" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif">${a}</text>`).join('')}</g>
+    <g transform="translate(300,150)" style="animation:sobeDesce 3s ease-in-out infinite"><circle r="42" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M-18 0 L-5 14 L20 -14" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${kpi(18,24,'RENDA MEDIANA','+41% real',c)}${kpi(144,24,'FONTES','6 cruzadas','#16a34a')}`,
 
   usina:(c)=>`${ceu('#dbe9ff','#f5f7fb')}
     <rect x="-500" y="190" width="1400" height="460" fill="#cfd6e0"/>

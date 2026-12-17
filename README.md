@@ -35,7 +35,7 @@ img: "prints/sigma.jpg", video: "videos/sigma.mp4"
 ## Prévia ao vivo nos cards
 - Todo projeto com `url` (e sem senha) aparece ao vivo no card. O site só carrega quando o card entra na tela e é descarregado quando sai, para a página não ficar pesada.
 - Enquanto carrega, aparece o print (`img`) ou a cena animada.
-- O campo opcional `prev` troca o endereço usado na miniatura. Exemplo: `?notour` na Lupa dos Juros e no Raio-X do Crédito Rural, para o tour guiado não abrir dentro do card. O campo `semTour` faz o mesmo nos sites que guardam o tour no navegador (Raio-X Sucroenergético e Raio-X da Mortalidade).
+- O campo opcional `prev` troca o endereço usado na miniatura. Exemplo: `?notour` na Lupa dos Juros e no Raio-X do Crédito Rural (e `?sem-tour` no Prova Real), para o tour guiado não abrir dentro do card. O campo `semTour` faz o mesmo nos sites que guardam o tour no navegador (Raio-X Sucroenergético e Raio-X da Mortalidade).
 - `novo: true` mostra a etiqueta NOVO; `real: true` muda o aviso da ficha para "dados oficiais e públicos".
 - Projetos com senha (Atlas SAP) ou sem link (Centro de Operações Agrícolas) continuam com a cena animada.
 
@@ -47,8 +47,8 @@ Tudo fica no começo do `<script>`:
 
 Um projeto com `url: ""` mostra o botão **"Pedir demonstração"**, que abre o WhatsApp. Serve para os projetos que você só manda para quem quiser.
 
-## Projetos (20)
-**Dados públicos:** Mapa de Risco Brasil · Raio-X da Mortalidade · Bola de Cristal · Vera Cruz · Raio-X Sucroenergético · Raio-X do Crédito Rural · Raio-X do Clima · Raio-X da Cana · Câmbio Doce · Lupa dos Juros
+## Projetos (21)
+**Dados públicos:** Mapa de Risco Brasil · Raio-X da Mortalidade · Prova Real · Bola de Cristal · Vera Cruz · Raio-X Sucroenergético · Raio-X do Crédito Rural · Raio-X do Clima · Raio-X da Cana · Câmbio Doce · Lupa dos Juros
 
 **Indústria e gestão:** SIGMA Industrial · Bitola · Nexus CD · Horizonte Log · Bússola · Centro de Operações Agrícolas · Torque · Pátio 34 · Razão · Atlas SAP
 
